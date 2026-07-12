@@ -1,32 +1,132 @@
-# React + TypeScript + Vite
+# ProjectPilot AI (プロジェクトパイロット AI)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> **「AIがチームメンバーとしてプロジェクトを管理する」**
+> 
+> 開発者が本当に集中すべき作業をAIが導き出し、タスクの優先順位決定、リスク予測、今日やるべきことの最適提案を行う、次世代の意思決定支援型プロジェクト管理ツール（MVP版）。
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 プロジェクト概要
 
-## React Compiler
+ProjectPilot AIは、小規模なスタートアップやアジャイルチームをターゲットにした、AI同席型のプロジェクト管理プラットフォームです。「タスクが多すぎて何から手をつければいいか分からない」「遅延リスクに気づきにくい」「見積もりが難しい」といった現場の課題を、インテリジェントな意思決定支援機能で解決します。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+デザインシステムには、開発者が集中しやすく先進性を感じる**ダークテーマ基調、グラスモーフィズム（半透明効果）、およびネオンアクセント**を採用したモダンでスタイリッシュなインターフェースを実装しています。
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## ✨ 主な機能
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### 🎯 1. インテリジェント・ダッシュボード
+- **今日のおすすめタスク**: AIが各メンバーのタスクを分析し、優先度・期限・作業見積もり時間から本日取り組むべき「最適なタスクの組み合わせ」をレコメンドします。
+- **クイックKPI**: 全タスク数、完了タスク、進行中タスク、AIが検知した「遅延リスクの高いタスク数」を視覚的なステータスカードで一覧できます。
+- **インテリジェント通知**: AI分析の完了や期限の迫ったタスクについて、システム通知と詳細メッセージを表示します。
+
+### 📋 2. カンバンボード（プロジェクト詳細）
+- **進行管理**: 「未着手 (Todo)」「進行中 (In Progress)」「完了 (Done)」の3カラム形式によるシンプルなタスク管理。
+- **AI優先順位分析**: ボタン一つで、ボード上の全アクティブタスクの緊急度・重要度・見積もり時間を総合評価し、AI推薦順位（#1, #2...）と詳細な「推奨理由」を自動生成・表示します。
+- **AIタスク自動分割**: 巨大なタスク（例: 「API実装」や「UI作成」）を、タイトルやタグ情報に基づいて、AIが具体的な2〜4時間単位のサブタスクに自動で細分化・再生成します。
+
+### 💬 3. AIチャットアシスタント
+- **コンテキスト認識**: 特定のプロジェクトを指定して、その中のタスク状況に基づいた質問・相談が可能です。
+- **リアルタイム応答模擬**: 期限分析、進捗状況のまとめ、見積もりのコツ、AI機能の使い方などの質問に対して、自然な返答をシミュレートします。
+
+### ⚙️ 4. 設定とデータ管理
+- **通知トグル**: メール、Slack、AI表示の切り替えスイッチ（スタイリッシュなトグルスイッチUI）。
+- **データリセット機能**: ローカルストレージを瞬時に初期の美しいデモ状態へロールバックできます。
+
+---
+
+## 🛠 技術スタック
+
+| レイヤー | 技術 | 特徴・選定理由 |
+| :--- | :--- | :--- |
+| **コア** | React 19 + TypeScript + Vite | 高速なHMR、型安全なコンポーネント指向開発 |
+| **スタイリング** | Vanilla CSS (カスタムプロパティ設計) | TailwindCSS等のライブラリに依存せず、グラスモーフィズム等の高度なグラフィクスを精密制御 |
+| **ルーティング** | 自作 Hash-based Router | 外部ライブラリ依存ゼロでSPAルーティングを実現 |
+| **状態管理** | 自作 Reactive LocalStore | `localStorage` 同期 & 購読モデルによるシンプルかつ高速な状態伝播 |
+| **AIロジック** | ルールベース・モックAI | APIキー不要で、期限・優先度を元にしたリアルタイム意思決定ロジックを体験可能 |
+| **アイコン** | Lucide React | 統一されたスタイリッシュなベクターアイコンセット |
+
+---
+
+## 📂 プロジェクト構成
+
+```text
+project-pilot-ai/
+├── src/
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── Layout.tsx        # メインレイアウト（サイドバー + コンテンツ）
+│   │   │   └── Sidebar.tsx       # 左側ナビゲーション＆ユーザープロフィール
+│   │   └── ui/
+│   │       └── Modal.tsx         # 共通のグラスモーフィズムモーダル
+│   ├── hooks/
+│   │   └── useStore.ts           # Reactからストア値を購読・セレクトするカスタムフック
+│   ├── pages/
+│   │   ├── LoginPage.tsx         # ログインページ
+│   │   ├── DashboardPage.tsx     # ダッシュボード（今日のおすすめ・通知）
+│   │   ├── ProjectListPage.tsx   # プロジェクト一覧と作成
+│   │   ├── ProjectDetailPage.tsx # かんばんボード＆AI分析・分割機能
+│   │   ├── AIChatPage.tsx        # コンテキスト連動AIチャット画面
+│   │   └── SettingsPage.tsx      # プロフィール表示と各種設定・リセット
+│   ├── router/
+│   │   └── Router.tsx            # 自作のHashルーター
+│   ├── services/
+│   │   └── aiService.ts          # AIロジック（優先度計算・リスク評価・タスク分割・対話応答）
+│   ├── store/
+│   │   └── store.ts              # ストア本体、初期値、状態更新、永続化
+│   ├── types/
+│   │   └── index.ts              # アプリケーション全体のドメイン型定義
+│   ├── App.tsx                   # ルーティング設定
+│   ├── index.css                 # グローバルデザインシステム（CSS変数、共通UIパーツ）
+│   └── main.tsx                  # Reactエントリーポイント
+├── index.html                    # アプリのHTMLテンプレート（Webフォント読み込み）
+└── package.json                  # パッケージ構成定義
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## 🏃‍♂️ 起動方法
+
+### 前提条件
+- Node.js (v18以上推奨)
+- npm
+
+### 1. 依存関係のインストール
+プロジェクトのルートディレクトリに移動し、以下を実行します。
+```bash
+npm install
+```
+
+### 2. 開発サーバーの起動
+ローカルでリアルタイムプレビューを立ち上げます。
+```bash
+npm run dev
+```
+起動後、ブラウザでターミナルに表示されたローカルURL（例: `http://localhost:5173/`）にアクセスしてください。
+
+### 3. 本番用ビルドの作成
+```bash
+npm run build
+```
+ビルドに成功すると、`dist` ディレクトリに配信用アセットが生成されます。
+
+---
+
+## 🧠 AI判定ロジックについて
+
+本アプリケーションの `aiService.ts` では、実際のAPI接続を伴わずにリアルタイムな判断を提供するルールベースの判定ロジックが組み込まれています。
+
+1. **優先度スコア計算 (`calculatePriorityScore`)**
+   - 基準値: 高優先度（+40）、中（+25）、低（+10）
+   - 期日による加算: 期限超過（+50）、1日以内（+40）、3日以内（+30）、7日以内（+15）
+   - ステータス加算: 進行中（+15）、未着手（+5）
+   - クイックウィン加算: 推定工数が4時間以下の場合（+10）
+   - ※ 最大100点に丸められます。
+
+2. **遅延リスク判定 (`assessRisk`)**
+   - 「残り日数 < (想定工数 / 6)」の場合、現在のペースで完了しない可能性が高いため **高リスク（High）** と判定。
+   - 高優先度のタスクが「未着手 (Todo)」のままで放置されている場合、**中リスク（Medium）** と判定。
+
+3. **自動タスク分割 (`splitTask`)**
+   - タスクのタイトルやタグに含まれるキーワード（「デザイン」「API」「UI」「テスト」等）を検出し、あらかじめ定義された実用的な開発フローに合わせて2〜4時間の粒度に切り分けます。
